@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voicemails from Brad</title>
+<style>
+  :root {
+    --bg: #eef2f5;
+    --card: #ffffff;
+    --ink: #1f2a33;
+    --muted: #5b6b78;
+    --accent: #2f6f73;
+    --line: #d5dde3;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151c22;
+      --card: #1e2830;
+      --ink: #e8eef2;
+      --muted: #9aaab6;
+      --accent: #7fc4c4;
+      --line: #2e3b45;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 34rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+  h1 {
+    font: 600 2rem/1.2 Georgia, "Times New Roman", serif;
+    margin: 0 0 .75rem;
+  }
+  .note { color: var(--muted); margin: 0 0 2rem; }
+  .vm {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 1rem 1rem 1.1rem;
+    margin-bottom: 1rem;
+  }
+  .vm h2 { font-size: 1.05rem; margin: 0; }
+  .vm .date { color: var(--muted); font-size: .9rem; margin: .1rem 0 .7rem; }
+  audio { width: 100%; }
+  audio:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- EDIT: the title and the short message -->
+  <h1>Voicemails from Brad</h1>
+  <p class="note">Tap play on any message. They play one after another.</p>
+
+  <section class="vm">
+    <h2>Come plant corn</h2>
+    <p class="date">0:11</p>
+    <audio controls preload="metadata" src="audio/come-plant-corn.m4a"></audio>
+  </section>
+
+  <section class="vm">
+    <h2>Brick layer</h2>
+    <p class="date">1:12</p>
+    <audio controls preload="metadata" src="audio/brick-layer.m4a"></audio>
+  </section>
+
+  <section class="vm">
+    <h2>Blood test</h2>
+    <p class="date">0:10</p>
+    <audio controls preload="metadata" src="audio/blood-test.m4a"></audio>
+  </section>
+
+  <section class="vm">
+    <h2>Doctor</h2>
+    <p class="date">0:36</p>
+    <audio controls preload="metadata" src="audio/doctor.m4a"></audio>
+  </section>
+
+  <section class="vm">
+    <h2>Your MRI</h2>
+    <p class="date">0:14</p>
+    <audio controls preload="metadata" src="audio/your-mri.m4a"></audio>
+  </section>
+
+  <section class="vm">
+    <h2>Morning stretches</h2>
+    <p class="date">0:26</p>
+    <audio controls preload="metadata" src="audio/morning-stretches.m4a"></audio>
+  </section>
+
+  <section class="vm">
+    <h2>Looking for a job</h2>
+    <p class="date">1:18</p>
+    <audio controls preload="metadata" src="audio/looking-for-a-job.m4a"></audio>
+  </section>
+
+  <section class="vm">
+    <h2>New Holland</h2>
+    <p class="date">0:36</p>
+    <audio controls preload="metadata" src="audio/new-holland.m4a"></audio>
+  </section>
+
+  <section class="vm">
+    <h2>Lorenzini: new crop, old crop</h2>
+    <p class="date">0:34</p>
+    <audio controls preload="metadata" src="audio/lorenzini-new-crop-old-crop.m4a"></audio>
+  </section>
+
+  <section class="vm">
+    <h2>God’s Country</h2>
+    <p class="date">0:27</p>
+    <audio controls preload="metadata" src="audio/gods-country.m4a"></audio>
+  </section>
+
+</main>
+
+<script>
+  // Only one plays at a time, and the next one starts when one ends.
+  var players = Array.prototype.slice.call(document.querySelectorAll("audio"));
+  players.forEach(function (p, i) {
+    p.addEventListener("play", function () {
+      players.forEach(function (o) { if (o !== p) o.pause(); });
+    });
+    p.addEventListener("ended", function () {
+      if (players[i + 1]) players[i + 1].play();
+    });
+  });
+</script>
+</body>
+</html>
